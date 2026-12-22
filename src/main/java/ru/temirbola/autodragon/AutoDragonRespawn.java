@@ -130,7 +130,7 @@ public final class AutoDragonRespawn extends JavaPlugin implements Listener {
     private void announce(String key, Map<String,String> replacements) {
         String message = getConfig().getString("messages." + key, "");
         for (var entry : replacements.entrySet()) message = message.replace(entry.getKey(), entry.getValue());
-        if (!message.isBlank()) Bukkit.broadcast(color(message));
+        if (!message.isBlank()) Bukkit.broadcastMessage(color(message));
         if (key.equals("respawned")) {
             for (World w : Bukkit.getWorlds()) if (worlds.contains(w.getName()))
                 w.playSound(w.getSpawnLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 1f, 1f);
