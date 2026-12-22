@@ -1,0 +1,6 @@
+respawn:
+  enabled: true
+  mode: INTERVAL
+  interval-seconds: 3600
+  worlds:
+    - world_the_end
