@@ -1,13 +1,13 @@
 name: AutoDragonRespawn
-version: 0.1.0
+version: 1.0.0
 main: ru.temirbola.autodragon.AutoDragonRespawn
 api-version: '1.21'
 author: temirbola13-ops
-description: Automatic Ender Dragon respawn timer for Telloworld
+description: Configurable Ender Dragon respawn timer, hologram and GUI
 commands:
   dragon:
     description: Dragon respawn management
-    usage: /dragon
+    usage: /dragon [time|menu|top|respawn|reset|pause|resume|settime|reload|kill]
 permissions:
   autodragon.admin:
     default: op
