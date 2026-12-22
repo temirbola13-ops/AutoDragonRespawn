@@ -4,3 +4,31 @@ respawn:
   interval-seconds: 3600
   worlds:
     - world_the_end
+  # Используется только при mode: SCHEDULE, формат HH:mm
+  schedule:
+    - "12:00"
+    - "18:00"
+
+hologram:
+  enabled: true
+  world: world_the_end
+  x: 0.5
+  y: 80.0
+  z: 0.5
+  text: "&5&lЭНДЕР-ДРАКОН\n&fВозрождение через: &e%time%"
+
+notifications:
+  # Секунды до респауна, когда отправлять оповещение
+  thresholds:
+    - "3600"
+    - "1800"
+    - "600"
+    - "300"
+    - "60"
+    - "30"
+    - "10"
+
+messages:
+  killed: "&5&lTELLOWORLD &8» &dДракон побеждён! Следующее возрождение через &e%time%"
+  countdown: "&5&lTELLOWORLD &8» &dЭндер-дракон появится через &e%time%"
+  respawned: "&5&lTELLOWORLD &8» &dЭндер-дракон возродился!"
