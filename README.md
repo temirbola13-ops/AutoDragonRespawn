@@ -1,20 +1,20 @@
-# AutoDragonRespawn 0.1.0 (preview)
+# AutoDragonRespawn 1.0.0
 
 Paper 1.21.11 / Java 21.
 
-## Implemented in this preview
-- Configurable interval timer (seconds).
-- Timer state persisted in `data.properties`.
-- Ender Dragon death detection in configured worlds.
-- Dragon spawn attempt when timer reaches zero.
-- `/dragon`, `time`, `respawn`, `reset`, `settime`, `pause`, `resume`, `kill`, `reload`.
+## Features
+- Configurable interval or daily schedule mode.
+- Persistent countdown state in data.yml.
+- Configurable TextDisplay hologram with live countdown.
+- Admin GUI: pause/resume, reset and manual dragon spawn.
+- Configurable countdown notifications.
+- Dragon kill statistics and /dragon top.
+- Multiple configured End worlds.
+- Commands: /dragon time, menu, top, respawn, reset, pause, resume, settime, reload, kill.
 
-## Not implemented yet
-Schedule mode, holograms, GUI, configurable messages.yml integration, announcements at all requested thresholds, kill statistics/top, Vault rewards, PlaceholderAPI placeholders, and per-world independent timers.
-
-## Install
-Copy the JAR from the GitHub Actions artifact into `plugins/`, then restart the Paper server.
-Set the exact End world name in `plugins/AutoDragonRespawn/config.yml`.
+## Configuration
+Edit config.yml. Set the actual End world name in respawn.worlds and hologram.world.
+For schedule mode set respawn.mode to SCHEDULE and add times in HH:mm format.
 
 ## Build
-GitHub Actions builds with Java 21 and Maven on every push.
+GitHub Actions builds the plugin with Java 21 and Maven. Download the JAR from Actions artifacts.
