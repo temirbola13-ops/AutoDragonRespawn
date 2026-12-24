@@ -9,16 +9,26 @@ respawn:
     - "12:00"
     - "18:00"
 
+dragon:
+  # Настройки применяются к уже живым драконам и к новым возрождениям.
+  max-health: 200.0
+  attack-damage: 20.0
+  custom-name: "&5&lЭндер-дракон"
+
 hologram:
   enabled: true
+  # Для этого мира используются абсолютные координаты ниже.
   world: world_the_end
   x: 0.5
   y: 80.0
   z: 0.5
-  text: "&5&lЭНДЕР-ДРАКОН\n&fВозрождение через: &e%time%"
+  # Для остальных миров координаты считаются от точки появления мира.
+  offset-x: 0.0
+  offset-y: 5.0
+  offset-z: 0.0
+  text: "&5&lЭНДЕР-ДРАКОН\n&fМир: &d%world%\n&fВозрождение: &e%time%"
 
 notifications:
-  # Секунды до респауна, когда отправлять оповещение
   thresholds:
     - "3600"
     - "1800"
@@ -29,6 +39,10 @@ notifications:
     - "10"
 
 messages:
-  killed: "&5&lTELLOWORLD &8» &dДракон побеждён! Следующее возрождение через &e%time%"
-  countdown: "&5&lTELLOWORLD &8» &dЭндер-дракон появится через &e%time%"
-  respawned: "&5&lTELLOWORLD &8» &dЭндер-дракон возродился!"
+  killed: "&5&lTELLOWORLD &8» &dДракон в мире &f%world% &dпобеждён! Возрождение через &e%time%"
+  countdown: "&5&lTELLOWORLD &8» &dДракон в мире &f%world% &dпоявится через &e%time%"
+  respawned: "&5&lTELLOWORLD &8» &dЭндер-дракон возродился в мире &f%world%&d!"
+
+rewards:
+  # Награда убийце за убийство дракона. Требуется Vault + плагин экономики.
+  per-kill: 100.0

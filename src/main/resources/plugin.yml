@@ -1,17 +1,21 @@
 name: AutoDragonRespawn
-version: 1.0.0
+version: 2.0.0
 main: ru.temirbola.autodragon.AutoDragonRespawn
 api-version: '1.21'
 author: temirbola13-ops
-description: Configurable Ender Dragon respawn timer, hologram and GUI
+description: Per-world Ender Dragon respawn, holograms, settings GUI and Vault rewards
+softdepend: [Vault]
 commands:
   dragon:
     description: Dragon respawn management
-    usage: /dragon [time|menu|top|respawn|reset|pause|resume|settime|reload|kill]
+    usage: /dragon [menu|time|top|respawn|reset|pause|resume|settime|hp|damage|reload|kill]
 permissions:
   autodragon.admin:
+    description: Manage dragon respawns and settings
     default: op
   autodragon.info:
+    description: Open the dragon menu and view timers
     default: true
   autodragon.top:
+    description: View the dragon kill leaderboard
     default: true
