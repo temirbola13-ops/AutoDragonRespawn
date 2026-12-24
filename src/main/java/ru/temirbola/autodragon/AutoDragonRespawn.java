@@ -148,7 +148,7 @@ public final class AutoDragonRespawn extends JavaPlugin implements Listener, Tab
         defaults.addDefault("messages.countdown", PREFIX + "&dДракон в мире &f%world% &dпоявится через &e%time%");
         defaults.addDefault("messages.respawned", PREFIX + "&dЭндер-дракон возродился в мире &f%world%&d!");
         defaults.addDefault("rewards.per-kill", 100.0);
-        defaults.copyDefaults(true);
+        defaults.options().copyDefaults(true);
         saveConfig();
     }
 
