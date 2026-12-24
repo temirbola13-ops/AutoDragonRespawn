@@ -671,10 +671,16 @@ public final class AutoDragonRespawn extends JavaPlugin implements Listener, Tab
             case MAIN -> {
                 if (slot == 20) openWorlds(player);
                 else if (slot == 22) openStats(player);
-                else if (slot == 24) openSettings(player);
+                else if (slot == 24) {
+                    if (player.hasPermission("autodragon.admin")) openSettings(player);
+                    else player.sendMessage(color(PREFIX + "&cНастройки доступны только администраторам."));
+                }
                 else if (slot == 31) {
                     if (!worldNames.isEmpty()) openWorld(player, worldNames.get(0));
-                } else if (slot == 40) spawnDragons("all", player);
+                } else if (slot == 40) {
+                    if (player.hasPermission("autodragon.admin")) spawnDragons("all", player);
+                    else player.sendMessage(color(PREFIX + "&cПризывать дракона могут только администраторы."));
+                }
                 else if (slot == 49) player.closeInventory();
             }
             case WORLDS -> {
@@ -691,6 +697,10 @@ public final class AutoDragonRespawn extends JavaPlugin implements Listener, Tab
                 }
             }
             case WORLD -> {
+                if (!player.hasPermission("autodragon.admin") && slot != 49 && slot != 31) {
+                    player.sendMessage(color(PREFIX + "&cУправление мирами доступно только администраторам."));
+                    return;
+                }
                 String worldName = holder.worldName;
                 if (worldName == null) return;
                 World world = Bukkit.getWorld(worldName);
